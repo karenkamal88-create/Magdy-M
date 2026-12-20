@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Something</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#3c0b18;--wine2:#4b1020;--gold:#b99761;--cream:#fff8e8;--paper:#fff6e5;--pink:#fff0f0;--rose:#a51e3c;--text:#4a2930}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#12070b;color:var(--text);font-family:'Cormorant Garamond',serif}button,input{font:inherit}button{cursor:pointer}
+.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.dark{background:radial-gradient(ellipse at 50% 34%,#4b1420 0%,#350b17 55%,#260811 100%);color:#d0b47e}
+#passwordScreen{padding:38px 25px 70px}
+.password-inner{width:min(100%,430px);display:flex;flex-direction:column;align-items:center}
+.line-envelope{width:268px;height:180px;max-width:70vw;position:relative;border:2px solid #9b6b52;border-radius:17px;background:linear-gradient(145deg,#781c32,#591326);box-shadow:0 10px 25px #17050b55;margin-bottom:58px}
+.line-envelope:before,.line-envelope:after{content:"";position:absolute;inset:0;border-radius:14px}
+.line-envelope:before{background:linear-gradient(31deg,transparent 49.5%,#b27c5d 50%,transparent 50.6%),linear-gradient(-31deg,transparent 49.5%,#b27c5d 50%,transparent 50.6%)}
+.line-envelope:after{border-top:1px solid #a16b56;clip-path:polygon(0 0,50% 52%,100% 0,100% 3%,50% 55%,0 3%)}
+.eyebrow{font-size:13px;letter-spacing:5px;text-transform:uppercase;color:#b89a69}
+.script{font-family:'Great Vibes',cursive;color:#e1c47f;font-size:clamp(48px,10vw,76px);line-height:1.1;margin:26px 0 22px}
+.small-rule{width:120px;height:1px;background:#80604b;margin:0 auto 42px}
+.instruction{font-size:17px;letter-spacing:5px;text-transform:uppercase;color:#a8897b;margin-bottom:40px}
+.pass-input{width:100%;height:76px;border-radius:50px;border:2px solid #795b4c;background:#32101a;color:#ead7bd;text-align:center;letter-spacing:5px;font-size:22px;outline:none}
+.pass-input::placeholder{color:#987b77}
+.outline-btn{margin-top:72px;border:2px solid #92724f;color:#d9c49f;background:linear-gradient(110deg,#39101a,#3c1720);border-radius:50px;min-width:215px;padding:18px 42px;letter-spacing:6px;font-size:18px;box-shadow:0 4px 12px #16060b66}
+.error{height:20px;color:#e6a5a5;margin-top:10px}
+#introScreen{display:none;padding:55px 26px 80px;flex-direction:column}
+.intro-title{font-size:16px;letter-spacing:5px;color:#c0a373;text-transform:uppercase;margin-bottom:35px}
+.intro-script{font:italic clamp(30px,6.8vw,43px)/1.45 'Great Vibes',cursive;color:#e5c98c;max-width:700px;margin:0 auto 64px}
+.big-envelope{width:430px;height:270px;max-width:78vw;max-height:52vw;min-height:180px;background:linear-gradient(145deg,#741b31,#4a0d1b);position:relative;border-radius:8px;box-shadow:0 15px 35px #17040b55;margin-bottom:62px;overflow:hidden}
+.big-envelope:before{content:"";position:absolute;left:0;right:0;top:0;height:70%;background:#811f39;clip-path:polygon(0 0,100% 0,50% 100%)}
+.seal{position:absolute;z-index:2;left:50%;top:57%;transform:translate(-50%,-50%);width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#e4b74d 0 48%,#9e6d25 50% 58%,#e5bd5e 60%);font-size:42px;color:#6a351c;text-shadow:0 1px #f8d889}
+.intro-btn{margin:0;border:2px solid #92724f;color:#e4d0a8;background:transparent;border-radius:50px;padding:17px 65px;letter-spacing:6px;font-size:17px}
+.demo{font-size:15px;letter-spacing:3px;color:#8c6c68;margin-top:50px}
+#giftPage{display:none;background:var(--pink);min-height:100vh;padding:0 0 45px}
+.page-inner{max-width:760px;margin:auto;padding:0 24px}
+.letter-area{background:var(--wine);padding:28px 0 34px}
+.demo-pill{display:block;width:max-content;margin:0 auto 25px;background:#fff9f3;border-radius:0 0 20px 20px;padding:9px 28px;color:#8b7771;letter-spacing:3px;font-size:13px}
+.letter{position:relative;background:var(--paper);margin:0 auto;padding:52px 38px 42px;border:9px dotted #e7d8ae;outline:1px solid #d8c7a2;outline-offset:-16px;box-shadow:0 10px 25px #1d070b55;text-align:center;max-width:680px}
+.letter:before{content:"";position:absolute;inset:12px;border:1px dotted #d9c9a9;pointer-events:none}
+.letter-heart{font-size:29px;color:#a51e3c;margin-bottom:18px}
+.letter h2{font:500 clamp(20px,4vw,30px) 'Playfair Display',serif;letter-spacing:5px;color:#5b2630;margin:0 0 26px}
+.ornament{width:130px;height:2px;background:#c8ae7e;margin:0 auto 35px;position:relative}.ornament:after{content:"◆";position:absolute;left:calc(50% - 7px);top:-11px;color:#b3915c;background:var(--paper);padding:0 5px}
+.letter p{font:clamp(20px,4vw,31px)/1.95 'Playfair Display',serif;color:#392b29;margin:0}
+.gifts{padding:42px 0 25px;background:linear-gradient(#fff9f8,#fff0f0)}
+.section-heading{text-align:center;font:clamp(34px,7vw,48px) 'Great Vibes',cursive;color:#6b1830;margin:0 0 3px}
+.section-sub{text-align:center;font:20px 'Playfair Display',serif;color:#8a7774;margin:0 0 48px}
+.banner{background:linear-gradient(110deg,#4b0d1b,#5b1224);color:#f0d8d3;border-radius:25px;text-align:center;padding:25px 12px 20px;box-shadow:0 13px 22px #4b102022;margin:0 0 35px}
+.banner strong{display:block;font-size:22px;font-weight:400;letter-spacing:7px}
+.banner em{display:block;font:italic 24px 'Great Vibes',cursive;color:#d8b98a;margin-top:8px}
+.caption-line{text-align:center;font:italic 22px 'Playfair Display',serif;color:#887779;margin:-5px 0 34px}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.photo-card{background:#4b0d1b;border-radius:24px;overflow:hidden;box-shadow:0 10px 22px #4b102020}
+.photo-card img{width:100%;aspect-ratio:1 / 1;height:auto;object-fit:cover;display:block}
+.photo-card figcaption{padding:13px 6px 15px;color:#e9c6c6;text-align:center;font:italic 19px 'Playfair Display',serif}
+.song-block{padding:35px 0 50px}
+.song-card{background:#510f20;color:#f4d9dc;border-radius:38px;text-align:center;padding:35px 25px 30px;box-shadow:0 10px 22px #4b102022}
+.song-title{font:italic 48px 'Great Vibes',cursive;margin:0 0 25px}
+.vinyl{width:min(330px,72vw);aspect-ratio:1;border-radius:50%;margin:0 auto 35px;background:repeating-radial-gradient(circle,#260d17 0 2px,#35101e 3px 5px,#260d17 6px 7px);display:grid;place-items:center;box-shadow:0 7px 15px #240610}
+.vinyl-center{width:94px;height:94px;border-radius:50%;background:#fff0f0;display:grid;place-items:center;color:#8a6d6e;font-size:40px}
+.song-name{font:italic 43px 'Great Vibes',cursive;margin:0}.song-note{font:20px 'Playfair Display',serif;color:#d8b8b8;margin:8px 0 25px}
+.audio-row{display:flex;align-items:center;gap:14px;font-size:16px;color:#d9baba}.audio-row input{flex:1;accent-color:#fff0f0;min-width:0}
+.play-btn{width:58px;height:58px;border:0;border-radius:50%;background:#d6a5a8;color:#4a1020;font-size:22px;margin-top:24px}
+.feature{padding:0 0 48px}
+.feature img,.feature video{width:100%;display:block;object-fit:cover;border-radius:25px;box-shadow:0 10px 22px #4b102022}
+.feature img{max-height:780px}
+.feature-caption{text-align:center;font:italic 31px/1.5 'Great Vibes',cursive;color:#9b2344;margin:18px 0 60px}
+.video-section{padding-bottom:60px}
+.video-frame{background:#4b0d1b;padding:18px;border-radius:28px}
+.video-frame video{width:100%;display:block;border-radius:18px;max-height:760px;object-fit:cover}
+.closing{text-align:center;padding:15px 0 45px}
+.closing-line{font:italic 32px 'Playfair Display',serif;color:#74253b;margin:20px 0 55px}
+.made{font:20px 'Playfair Display',serif;color:#8b7775;margin-bottom:70px}
+.secret-link{display:block;width:min(370px,85%);margin:0 auto;background:#4b0d1b;border:0;border-radius:24px;color:#f1d8d6;padding:22px 15px;box-shadow:0 10px 22px #4b102022}
+.secret-link strong{display:block;letter-spacing:6px;font-size:20px;font-weight:400}.secret-link em{display:block;font:italic 24px 'Great Vibes',cursive;color:#d6b98e;margin-top:7px}
+#secretScreen{display:none;background:linear-gradient(#fffdf9,#fff0f0);padding:50px 25px}
+.secret-inner{width:min(100%,760px)}
+.secret-head{display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:55px;color:#77705e;letter-spacing:6px;font-size:19px}
+.secret-next{position:absolute;left:0;width:58px;height:58px;border-radius:50%;border:2px solid #e2d1a0;background:#fff4d8;color:#d1ae59;font-size:38px;line-height:1}
+.secret-card{background:#fffaf0;border:1px solid #e7dfd1;border-radius:34px;min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 15px 28px #4b102015}
+.secret-card .heart{font-size:50px;color:#a51e3c;margin-bottom:35px}
+.secret-card p{font:clamp(28px,6vw,44px) 'Cormorant Garamond',serif;color:#21151a;margin:0;direction:rtl;line-height:1.7;padding:0 22px;text-align:center}
+.back-btn{display:block;width:88%;margin:55px auto 0;background:#4b0d1b;border:0;border-radius:60px;padding:23px;color:#fff0ed;font:22px 'Playfair Display',serif;box-shadow:0 10px 20px #4b102022}
+@media(max-width:520px){.letter{padding:42px 22px 34px;border-width:7px}.letter p{line-height:1.9}.photo-grid{gap:13px}.photo-card{border-radius:18px}.photo-card figcaption{font-size:15px}.banner strong{font-size:18px;letter-spacing:5px}.banner em{font-size:21px}.page-inner{padding:0 18px}}
+</style>
+</head>
+<body>
+<section id="passwordScreen" class="screen dark">
+ <div class="password-inner">
+  <div class="line-envelope" aria-hidden="true"></div>
+  <div class="eyebrow">A LITTLE SOMETHING</div>
+  <div class="script">just for you</div>
+  <div class="small-rule"></div>
+  <div class="instruction">TYPE THE PASSWORD TO OPEN IT</div>
+  <input id="password" class="pass-input" type="password" placeholder="password" autocomplete="off">
+  <div id="error" class="error"></div>
+  <button class="outline-btn" onclick="unlock()">UNLOCK</button>
+ </div>
+</section>
+<section id="introScreen" class="screen dark">
+ <div class="intro-title">FOR MY FAVOURITE PERSON</div>
+ <div class="intro-script">i made you a little world, just us<br>in it.</div>
+ <div class="big-envelope"><div class="seal">♥</div></div>
+ <button class="intro-btn" onclick="openGift()">OPEN IT</button>
+ <div class="demo">DEMO · SAMPLE PAGE</div>
+</section>
+<section id="giftPage">
+ <div class="letter-area"><div class="page-inner">
+  <span class="demo-pill">DEMO · SAMPLE PAGE</span>
+  <article class="letter">
+   <div class="letter-heart">♥</div><h2>TO MY FAVOURITE PERSON</h2><div class="ornament"></div>
+   <p>مجودي روح قلبي عارفه انك مش بتحب الدلع بس انا بحب اندهلك بيه جدا انت بجد اغلي بني ادم دخل حياتي أنا بحبك أوي يمكن أكتر ما بعرف أوصفلك وبحب كل لحظة بتجمعني بيك كل مكالمة وكل ضحكة وكل كلمة وكل تفصيلة صغيرة بتحصل بينا بحب وجودك في يومي وبحب إنك الشخص اللي بحب أحكيله عن يومي وأشاركه تفاصيله وبحب إحساسي وأنا معاك وبحب حتى اللحظات العادية اللي بتبقى مميزة لمجرد إنك فيها<br><br>أنا مش بس بحبك أنا بحب الوقت اللي بيعدي معاك وبحب ذكرياتنا وبحب الحاجات اللي لسه مستنيانا نعيشها سوا بحب إنك بقيت جزء من تفاصيل كتير في حياتي وإن وجودك بيفرق معايا بالشكل ده ونفسي تعرف إن كل لحظة حلوة بقضيها معاك بتفضل جوايا وإنك مش شخص عادي بالنسبالي أبدًا<br><br>أنا مبسوطة بيك وبينا وبحبك بكل تفاصيلك وبحب إن لسه عندي معاك لحظات كتير نفسي أعيشها وحكايات كتير نفسي أحكيهالك وضحك كتير نفسي نضحكه سوا عايزاك دايمًا تبقى عارف إنك غالي عندي أوي وإن قلبي فيه ليك حب كبير أوي وإن مهما قلتلك بحبك هيفضل جوايا كلام ومشاعر أكتر من اللي قدرت أقولهولك ❤️</p>
+  </article>
+ </div></div>
+ <section class="gifts"><div class="page-inner">
+  <h1 class="section-heading">sweet gifts for you</h1><p class="section-sub">everything is right here, no need to tap anything</p>
+  <div class="banner"><strong>OUR PHOTOS</strong><em>all four of them</em></div>
+  <p class="caption-line">four of them, and i could look at each one for hours.</p>
+  <div class="photo-grid">
+   <figure class="photo-card"><img src="photo1.jpg" alt="Photo 1"><figcaption>cake and roses at midnight</figcaption></figure>
+   <figure class="photo-card"><img src="photo2.jpg" alt="Photo 2"><figcaption>just us in the lift mirror</figcaption></figure>
+   <figure class="photo-card"><img src="photo3.jpg" alt="Photo 3"><figcaption>golden hour by the water</figcaption></figure>
+   <figure class="photo-card"><img src="photo4.jpg" alt="Photo 4"><figcaption>your hand, my hand</figcaption></figure>
+  </div>
+  <div class="song-block">
+   <div class="banner"><strong>BEST SONG</strong><em>press play</em></div>
+   <p class="caption-line">the one that sounds like us.</p>
+   <div class="song-card">
+    <h2 class="song-title">Our Track</h2><div class="vinyl"><div class="vinyl-center">♥</div></div>
+    <p class="song-name">your song here</p><p class="song-note">the track you send us</p>
+    <div class="audio-row"><span id="current">0:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+    <button class="play-btn" id="play" onclick="toggleAudio()">▶</button>
+   </div>
+   <audio id="audio" src="song1.mp3"></audio>
+  </div>
+  <section class="feature">
+   <div class="banner"><strong>BEST PHOTO</strong><em>the one i keep</em></div>
+   <img src="best-photo.jpg" alt="Best photo">
+   <p class="feature-caption">you, and the light, and nothing else<br>going on.</p>
+   <div class="banner"><strong>BEST DAY</strong><em>that one day</em></div>
+   <img src="best-day.jpg" alt="Best day">
+   <p class="feature-caption">a day i wish i could live again.</p>
+  </section>
+  <section class="video-section">
+   <div class="banner"><strong>BEST VIDEO</strong><em>one clip</em></div>
+   <p class="caption-line">press play, it is short.</p>
+   <div class="video-frame"><video controls playsinline poster="video-cover.jpg"><source src="video.mp4" type="video/mp4"></video></div>
+  </section>
+  <footer class="closing">
+   <p class="closing-line">i'd choose you again, and again. ❤️</p>
+   <p class="made">made with love&nbsp; ♥</p>
+   <button class="secret-link" onclick="showSecret()"><strong>SECRET MESSAGE</strong><em>tap to open</em></button>
+  </footer>
+ </div></section>
+</section>
+<section id="secretScreen" class="screen">
+ <div class="secret-inner">
+  <div class="secret-head"><button class="secret-next" onclick="showSecret()">›</button>SECRET MESSAGE</div>
+  <div class="secret-card"><div class="heart">♥</div><p>شكلي هخليهم تريبل مش دبل خد بالك</p></div>
+  <button class="back-btn" onclick="backToGifts()">back to the gifts</button>
+ </div>
+</section>
+<script>
+const PASSWORD='1/10';
+function unlock(){if(document.getElementById('password').value===PASSWORD){document.getElementById('passwordScreen').style.display='none';document.getElementById('introScreen').style.display='flex';window.scrollTo(0,0)}else{document.getElementById('error').textContent='wrong password, try again ♥'}}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function openGift(){document.getElementById('introScreen').style.display='none';document.getElementById('giftPage').style.display='block';window.scrollTo(0,0)}
+function showSecret(){document.getElementById('giftPage').style.display='none';document.getElementById('secretScreen').style.display='flex';window.scrollTo(0,0)}
+function backToGifts(){document.getElementById('secretScreen').style.display='none';document.getElementById('giftPage').style.display='block';document.querySelector('.secret-link').scrollIntoView({behavior:'smooth',block:'center'})}
+const audio=document.getElementById('audio'),seek=document.getElementById('seek'),play=document.getElementById('play');
+function fmt(t){if(!isFinite(t))return '0:00';return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function toggleAudio(){if(audio.paused){audio.play().then(()=>play.textContent='Ⅱ').catch(()=>{});}else{audio.pause();play.textContent='▶'}}
+audio.addEventListener('timeupdate',()=>{if(audio.duration){seek.value=audio.currentTime/audio.duration*100;document.getElementById('current').textContent=fmt(audio.currentTime)}});
+audio.addEventListener('loadedmetadata',()=>document.getElementById('duration').textContent=fmt(audio.duration));
+audio.addEventListener('ended',()=>play.textContent='▶');
+seek.addEventListener('input',()=>{if(audio.duration)audio.currentTime=seek.value/100*audio.duration});
+</script>
+</body></html>
